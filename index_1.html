@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KNUST – Site Observation Checklist | Green Spaces &amp; Stormwater Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1f4d3d;
+    --green:#2f6b4f;
+    --green-soft:#e7efe6;
+    --blue:#2e6f95;
+    --blue-soft:#e5eef3;
+    --cream:#faf8f3;
+    --paper:#ffffff;
+    --ink:#22281f;
+    --ink-soft:#5b6259;
+    --line:#dfdbcf;
+    --amber:#c8862c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5;}
+  h1,h2,h3{font-family:'Fraunces',serif;margin:0;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px;}
+
+  /* progress bar */
+  .progress-outer{position:sticky;top:0;z-index:50;background:var(--cream);padding:10px 0 8px;border-bottom:1px solid var(--line);}
+  .progress-label{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:0 20px 6px;}
+  .progress-track{max-width:760px;margin:0 auto;height:6px;background:var(--line);border-radius:6px;overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .3s ease;}
+
+  /* hero */
+  .hero{padding:44px 0 28px;text-align:left;}
+  .hero-icons{font-size:26px;margin-bottom:10px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:14px;}
+  .hero h1{font-size:34px;font-weight:600;line-height:1.15;color:var(--green-deep);}
+  .hero h1 em{font-style:italic;color:var(--blue);}
+  .hero p{margin-top:14px;color:var(--ink-soft);font-size:15px;max-width:56ch;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:13px;color:var(--ink-soft);}
+  .meta-row span{display:inline-flex;align-items:center;gap:6px;}
+
+  /* section cards */
+  .section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;margin-bottom:20px;box-shadow:0 1px 2px rgba(31,77,61,.04);}
+  .section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px;}
+  .section-icon{font-size:22px;line-height:1;margin-top:2px;}
+  .section-head h2{font-size:20px;color:var(--green-deep);}
+  .section-sub{color:var(--ink-soft);font-size:13.5px;margin:6px 0 22px 36px;}
+
+  .field{margin-bottom:22px;}
+  .field:last-child{margin-bottom:0;}
+  .field label.q{display:block;font-weight:600;font-size:14.5px;margin-bottom:4px;color:var(--ink);}
+  .field .hint{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;}
+  .req{color:var(--amber);font-weight:500;}
+
+  input[type=text],input[type=date],input[type=time],textarea{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;
+    font-family:'Inter',sans-serif;font-size:14.5px;background:var(--cream);color:var(--ink);
+  }
+  textarea{resize:vertical;min-height:80px;}
+  input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;background:var(--paper);}
+
+  .options{display:flex;flex-wrap:wrap;gap:8px;}
+  .opt{position:relative;}
+  .opt input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;}
+  .opt span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;background:var(--cream);color:var(--ink);transition:.15s;cursor:pointer;}
+  .opt input:checked + span{background:var(--green);border-color:var(--green);color:#fff;}
+  .opt input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px;}
+
+  /* matrix table */
+  .matrix{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px;}
+  .matrix th{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-soft);text-align:center;padding:6px 4px;border-bottom:1px solid var(--line);}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;}
+  .matrix td:first-child{text-align:left;font-weight:500;padding-right:8px;}
+  .matrix input[type=radio]{width:16px;height:16px;accent-color:var(--green);cursor:pointer;}
+  .matrix input[type=text]{padding:6px 8px;font-size:12.5px;width:70px;}
+  .matrix-scroll{overflow-x:auto;}
+
+  .rating-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .rating-table th{font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;color:var(--ink-soft);padding:6px 4px;border-bottom:1px solid var(--line);text-align:center;}
+  .rating-table th:first-child{text-align:left;}
+  .rating-table td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:center;}
+  .rating-table td:first-child{text-align:left;font-weight:500;}
+  .rating-table input[type=radio]{width:16px;height:16px;accent-color:var(--blue);}
+  .rating-table .remarks-cell input{width:100%;font-size:12.5px;padding:6px 8px;}
+  .scale-note{font-size:12px;color:var(--ink-soft);margin:8px 0 14px;font-style:italic;}
+
+  /* photo grid */
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+  .photo-card{border:1px dashed var(--line);border-radius:10px;padding:14px;background:var(--cream);}
+  .photo-card .ph-label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+  .photo-card input{font-size:13px;}
+
+  /* flow direction diagram */
+  .flow-diagram{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px;}
+  .flow-opt{border:1px solid var(--line);border-radius:10px;padding:14px 8px;text-align:center;background:var(--cream);cursor:pointer;transition:.15s;}
+  .flow-opt input{position:absolute;opacity:0;pointer-events:none;}
+  .flow-opt .ic{font-size:20px;display:block;margin-bottom:6px;}
+  .flow-opt span.lbl{font-size:12px;font-weight:500;}
+  .flow-opt.checked{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+  /* submit */
+  .submit-section{text-align:center;padding:8px 0 0;}
+  .submit-btn{width:100%;padding:16px;border:none;border-radius:11px;background:var(--green-deep);color:#fff;font-size:16px;font-weight:600;font-family:'Fraunces',serif;cursor:pointer;transition:.15s;}
+  .submit-btn:hover{background:var(--green);}
+  .submit-btn:disabled{opacity:.6;cursor:wait;}
+  .privacy-note{font-size:12px;color:var(--ink-soft);margin-top:12px;}
+
+  .error-msg{display:none;background:#fdecea;border:1px solid #e6a49a;color:#8a3324;font-size:13px;padding:10px 12px;border-radius:8px;margin-top:14px;}
+
+  /* thank you */
+  .thankyou{display:none;text-align:center;padding:80px 20px;}
+  .thankyou .big{font-size:44px;margin-bottom:14px;}
+  .thankyou h2{font-size:28px;color:var(--green-deep);}
+  .thankyou p{color:var(--ink-soft);margin-top:12px;max-width:48ch;margin-left:auto;margin-right:auto;}
+  .thankyou .sig{margin-top:34px;font-size:13px;color:var(--ink-soft);}
+
+  @media (max-width:600px){
+    .hero h1{font-size:27px;}
+    .flow-diagram{grid-template-columns:repeat(2,1fr);}
+    .section{padding:22px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-outer">
+  <div class="progress-label"><span>Site observation progress</span><span id="progressPct">0%</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero" id="formTop">
+    <div class="hero-icons">🌿💧📋</div>
+    <div class="eyebrow">🎓 BSc Architecture Dissertation 2025/2026</div>
+    <h1>Site Observation Checklist <em>— Green Spaces &amp; Stormwater</em></h1>
+    <p>To be completed during field visits to each of the 12 selected green space sites (8 outdoor, 4 indoor), used alongside microclimatic equipment readings.</p>
+    <div class="meta-row">
+      <span>👤 Researcher: Ghartey Nana Gyan</span>
+      <span>🎓 Supervisor: Dr. Maria Panta</span>
+      <span>🏛️ KNUST | Dept. of Architecture</span>
+    </div>
+  </div>
+
+  <!-- IMPORTANT: replace YOUR_FORM_ID with your real Formspree endpoint -->
+  <form id="siteForm" action="https://formspree.io/f/xkjwqrzz" method="POST">
+
+    <!-- SITE IDENTIFICATION -->
+    <div class="section">
+      <div class="section-head"><span class="section-icon">📍</span><h2>Site Identification</h2></div>
+      <div class="section-sub">Basic details recorded on arrival at the site.</div>
+
+      <div class="field">
+        <label class="q">Hostel Name / ID <span class="req">*</span></label>
+        <input type="text" name="Hostel Name / ID" required>
+      </div>
+      <div class="field">
+        <label class="q">Site Type <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Site Type" value="Outdoor" required><span>Outdoor</span></label>
+          <label class="opt"><input type="radio" name="Site Type" value="Indoor"><span>Indoor</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="q">Location <span class="req">*</span></label>
+        <input type="text" name="Location" placeholder="e.g. Rear courtyard, block B" required>
+      </div>
+      <div class="field">
+        <label class="q">GPS Coordinates</label>
+        <input type="text" name="GPS Coordinates" placeholder="e.g. 6.6745° N, 1.5716° W">
+      </div>
+      <div class="field" style="display:flex;gap:14px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:160px;">
+          <label class="q">Date of Visit <span class="req">*</span></label>
+          <input type="date" name="Date of Visit" required>
+        </div>
+        <div style="flex:1;min-width:160px;">
+          <label class="q">Time of Visit <span class="req">*</span></label>
+          <input type="time" name="Time of Visit" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="q">Weather Conditions</label>
+        <input type="text" name="Weather Conditions" placeholder="e.g. Sunny, light drizzle, humid">
+      </div>
+      <div class="field">
+        <label class="q">Observer's Name <span class="req">*</span></label>
+        <input type="text" name="Observer Name" required>
+      </div>
+    </div>
+
+    <!-- PART 1 -->
+    <div class="section">
+      <div class="section-head"><span class="section-icon">🏘️</span><h2>Part 1 — Site Classification</h2></div>
+
+      <div class="field">
+        <label class="q">1.1 Type of Development <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Type of Development" value="High density hostel" required><span>High density hostel</span></label>
+          <label class="opt"><input type="radio" name="Type of Development" value="Medium density"><span>Medium density</span></label>
+          <label class="opt"><input type="radio" name="Type of Development" value="Mixed use hostel"><span>Mixed use hostel</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">1.2 Estimated Site Area <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Estimated Site Area" value="< 100 m²" required><span>&lt; 100 m²</span></label>
+          <label class="opt"><input type="radio" name="Estimated Site Area" value="100 – 500 m²"><span>100 – 500 m²</span></label>
+          <label class="opt"><input type="radio" name="Estimated Site Area" value="501 m² – 1 ha"><span>501 m² – 1 ha</span></label>
+          <label class="opt"><input type="radio" name="Estimated Site Area" value="> 1 ha"><span>&gt; 1 ha</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">1.3 Impervious Surfaces <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Impervious Surfaces" value="Sparse (< 25%)" required><span>Sparse (&lt;25%)</span></label>
+          <label class="opt"><input type="radio" name="Impervious Surfaces" value="Moderate (25–50%)"><span>Moderate (25–50%)</span></label>
+          <label class="opt"><input type="radio" name="Impervious Surfaces" value="Dense (51–75%)"><span>Dense (51–75%)</span></label>
+          <label class="opt"><input type="radio" name="Impervious Surfaces" value="Very dense (> 75%)"><span>Very dense (&gt;75%)</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">1.4 Pervious Surfaces <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Pervious Surfaces" value="Sparse (< 25%)" required><span>Sparse (&lt;25%)</span></label>
+          <label class="opt"><input type="radio" name="Pervious Surfaces" value="Moderate (25–50%)"><span>Moderate (25–50%)</span></label>
+          <label class="opt"><input type="radio" name="Pervious Surfaces" value="Dense (51–75%)"><span>Dense (51–75%)</span></label>
+          <label class="opt"><input type="radio" name="Pervious Surfaces" value="Very dense (> 75%)"><span>Very dense (&gt;75%)</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="section">
+      <div class="section-head"><span class="section-icon">🌱</span><h2>Part 2 — Green Space Characteristics</h2></div>
+      <div class="section-sub">Tick present elements, note approximate % coverage, and rate condition.</div>
+
+      <div class="matrix-scroll">
+      <table class="matrix">
+        <tr><th>Green Element</th><th>Present?</th><th>Coverage (%)</th><th>Good</th><th>Poor</th></tr>
+        <!-- rows injected by JS to reduce repetition -->
+      </table>
+      </div>
+      <div id="greenRows"></div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="section">
+      <div class="section-head"><span class="section-icon">💧</span><h2>Part 3 — Drainage &amp; Runoff Observations</h2></div>
+      <div class="section-sub">Core section — cross-reference with equipment readings where possible.</div>
+
+      <div class="field">
+        <label class="q">Gutters <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Gutters" value="No Gutters" required><span>No gutters</span></label>
+          <label class="opt"><input type="radio" name="Gutters" value="Good (< 50%)"><span>Good (&lt;50%)</span></label>
+          <label class="opt"><input type="radio" name="Gutters" value="Moderate (50–75%)"><span>Moderate (50–75%)</span></label>
+          <label class="opt"><input type="radio" name="Gutters" value="Damaged (> 75%)"><span>Damaged (&gt;75%)</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Downpipes <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Downpipes" value="None" required><span>None</span></label>
+          <label class="opt"><input type="radio" name="Downpipes" value="Good (< 50%)"><span>Good (&lt;50%)</span></label>
+          <label class="opt"><input type="radio" name="Downpipes" value="Moderate (50–75%)"><span>Moderate (50–75%)</span></label>
+          <label class="opt"><input type="radio" name="Downpipes" value="Damaged (> 75%)"><span>Damaged (&gt;75%)</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Drains <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Drains" value="None" required><span>None</span></label>
+          <label class="opt"><input type="radio" name="Drains" value="Good (< 50%)"><span>Good (&lt;50%)</span></label>
+          <label class="opt"><input type="radio" name="Drains" value="Moderate (50–75%)"><span>Moderate (50–75%)</span></label>
+          <label class="opt"><input type="radio" name="Drains" value="Damaged (> 75%)"><span>Damaged (&gt;75%)</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Water Pooling Observed <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Water Pooling" value="Clearly noticeable" required><span>Clearly noticeable</span></label>
+          <label class="opt"><input type="radio" name="Water Pooling" value="Slightly noticeable"><span>Slightly noticeable</span></label>
+          <label class="opt"><input type="radio" name="Water Pooling" value="Not noticeable"><span>Not noticeable</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Duration of Pooling</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Duration of Pooling" value="< 30 mins"><span>&lt; 30 mins</span></label>
+          <label class="opt"><input type="radio" name="Duration of Pooling" value="30–60 mins"><span>30–60 mins</span></label>
+          <label class="opt"><input type="radio" name="Duration of Pooling" value="> 1hr / Stagnant"><span>&gt;1hr / Stagnant</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Evidence of Erosion <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Evidence of Erosion" value="None" required><span>None</span></label>
+          <label class="opt"><input type="radio" name="Evidence of Erosion" value="Good (< 50%)"><span>Good (&lt;50%)</span></label>
+          <label class="opt"><input type="radio" name="Evidence of Erosion" value="Moderate (50–75%)"><span>Moderate (50–75%)</span></label>
+          <label class="opt"><input type="radio" name="Evidence of Erosion" value="Noticeable (> 75%)"><span>Noticeable (&gt;75%)</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Sediment Deposits <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="Sediment Deposits" value="None" required><span>None</span></label>
+          <label class="opt"><input type="radio" name="Sediment Deposits" value="Good (< 50%)"><span>Good (&lt;50%)</span></label>
+          <label class="opt"><input type="radio" name="Sediment Deposits" value="Moderate (50–75%)"><span>Moderate (50–75%)</span></label>
+          <label class="opt"><input type="radio" name="Sediment Deposits" value="Noticeable (> 75%)"><span>Noticeable (&gt;75%)</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">3.1 Rainwater Flow Direction <span class="req">*</span></label>
+        <div class="hint">Where does rainwater on this site flow towards?</div>
+        <div class="flow-diagram" id="flowDiagram">
+          <label class="flow-opt" data-val="Drain"><input type="radio" name="Flow Direction" value="Drain" required><span class="ic">🕳️</span><span class="lbl">Drain</span></label>
+          <label class="flow-opt" data-val="Low ground"><input type="radio" name="Flow Direction" value="Low ground"><span class="ic">⬇️</span><span class="lbl">Low ground</span></label>
+          <label class="flow-opt" data-val="Building"><input type="radio" name="Flow Direction" value="Building"><span class="ic">🏢</span><span class="lbl">Building</span></label>
+          <label class="flow-opt" data-val="Road"><input type="radio" name="Flow Direction" value="Road"><span class="ic">🛣️</span><span class="lbl">Road</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 4 -->
+    <div class="section">
+      <div class="section-head"><span class="section-icon">📊</span><h2>Part 4 — Site Conditions &amp; Land Use Context</h2></div>
+      <div class="scale-note">Rating scale: 1 = Very poor/low · 2 = Poor/low · 3 = Moderate · 4 = Good/high · 5 = Excellent/very high</div>
+
+      <div class="matrix-scroll">
+      <table class="rating-table">
+        <tr><th>Criterion</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Remarks</th></tr>
+      </table>
+      </div>
+      <div id="ratingRows"></div>
+    </div>
+
+    <!-- PART 5 -->
+    <div class="section">
+      <div class="section-head"><span class="section-icon">📝</span><h2>Part 5 — Field Notes &amp; Photographic Record</h2></div>
+
+      <div class="field">
+        <label class="q">5.1 Notable Observations</label>
+        <div class="hint">Flood-prone areas, green spaces, drainage systems — anything worth flagging.</div>
+        <textarea name="Notable Observations" rows="4"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">5.2 Photographic Record</label>
+        <div class="hint">Photos are captured separately with your camera/phone — record captions here so they can be matched up later. (File upload isn't wired into this form; see notes for the researcher.)</div>
+        <div class="photo-grid">
+          <div class="photo-card">
+            <div class="ph-label">Photo 1</div>
+            <input type="text" name="Photo 1 Caption" placeholder="Caption / description">
+          </div>
+          <div class="photo-card">
+            <div class="ph-label">Photo 2</div>
+            <input type="text" name="Photo 2 Caption" placeholder="Caption / description">
+          </div>
+          <div class="photo-card">
+            <div class="ph-label">Photo 3</div>
+            <input type="text" name="Photo 3 Caption" placeholder="Caption / description">
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;">
+        <div style="flex:1;min-width:200px;">
+          <label class="q">Observer's Signature <span class="req">*</span></label>
+          <input type="text" name="Observer Signature" placeholder="Type full name as signature" required>
+        </div>
+        <div style="flex:1;min-width:160px;">
+          <label class="q">Date <span class="req">*</span></label>
+          <input type="date" name="Signature Date" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Site Observation →</button>
+      <div class="privacy-note">🔒 Submissions are used only for academic research purposes.</div>
+      <div class="error-msg" id="errorMsg">Something went wrong sending this form. Please check your connection and try again.</div>
+    </div>
+  </form>
+
+  <div class="thankyou" id="thankyou">
+    <div class="big">🌱</div>
+    <h2>Observation Recorded</h2>
+    <p>Thank you — this site's data has been logged. Please pair it with the corresponding microclimatic equipment readings for this visit.</p>
+    <p class="sig">Ghartey Nana Gyan · KNUST Department of Architecture · Student No. 1453722</p>
+  </div>
+
+</div>
+
+<script>
+  // ---- Build Part 2 green-element rows ----
+  const greenElements = ["Lawn / Grass","Trees","Shrubs and hedges","Permeable soil areas","Outdoor plants","Gardens","Atrium / indoor courtyard"];
+  const greenRowsWrap = document.getElementById('greenRows');
+  const greenTable = document.createElement('table');
+  greenTable.className = 'matrix';
+  greenTable.innerHTML = '<tr><th style="width:30%">Green Element</th><th>Present?</th><th>Coverage %</th><th>Good</th><th>Poor</th></tr>';
+  greenElements.forEach((el,i)=>{
+    const key = el.replace(/[^a-zA-Z0-9]+/g,' ').trim();
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${el}</td>
+      <td>
+        <label style="margin-right:6px;"><input type="radio" name="${key} Present" value="Yes"> Y</label>
+        <label><input type="radio" name="${key} Present" value="No"> N</label>
+      </td>
+      <td><input type="text" name="${key} Coverage" placeholder="%"></td>
+      <td><input type="radio" name="${key} Condition" value="Good"></td>
+      <td><input type="radio" name="${key} Condition" value="Poor"></td>
+    `;
+    greenTable.appendChild(row);
+  });
+  greenRowsWrap.appendChild(greenTable);
+  // remove the empty placeholder table above it
+  document.querySelectorAll('.matrix-scroll .matrix')[0].remove();
+
+  // ---- Build Part 4 rating rows ----
+  const criteria = ["Drainage efficiency","Green space quality","Level of maintenance","Flood risk level","Degree of surface sealing"];
+  const ratingWrap = document.getElementById('ratingRows');
+  const ratingTable = document.createElement('table');
+  ratingTable.className = 'rating-table';
+  ratingTable.innerHTML = '<tr><th style="width:26%">Criterion</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Remarks</th></tr>';
+  criteria.forEach(c=>{
+    const row = document.createElement('tr');
+    let cells = `<td>${c}</td>`;
+    for(let i=1;i<=5;i++){
+      cells += `<td><input type="radio" name="${c} Rating" value="${i}" required></td>`;
+    }
+    cells += `<td class="remarks-cell"><input type="text" name="${c} Remarks" placeholder="Remarks"></td>`;
+    row.innerHTML = cells;
+    ratingTable.appendChild(row);
+  });
+  ratingWrap.appendChild(ratingTable);
+  document.querySelectorAll('.matrix-scroll .rating-table')[0].remove();
+
+  // ---- Flow diagram visual state ----
+  document.querySelectorAll('.flow-opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      document.querySelectorAll('.flow-opt').forEach(o=>o.classList.remove('checked'));
+      opt.classList.add('checked');
+      opt.querySelector('input').checked = true;
+      updateProgress();
+    });
+  });
+
+  // ---- Progress bar ----
+  const form = document.getElementById('siteForm');
+  function updateProgress(){
+    const fields = form.querySelectorAll('input[required], textarea[required]');
+    const groups = {};
+    fields.forEach(f=>{
+      if(f.type === 'radio'){
+        groups[f.name] = groups[f.name] || false;
+        if(f.checked) groups[f.name] = true;
+      } else {
+        groups[f.name] = !!f.value;
+      }
+    });
+    const total = Object.keys(groups).length || 1;
+    const done = Object.values(groups).filter(Boolean).length;
+    const pct = Math.round((done/total)*100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+  updateProgress();
+
+  // ---- Submit via fetch (AJAX) to Formspree ----
+  const submitBtn = document.getElementById('submitBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    errorMsg.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    try{
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if(res.ok){
+        document.querySelector('.wrap > .hero').style.display = 'none';
+        form.style.display = 'none';
+        document.getElementById('thankyou').style.display = 'block';
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('progressPct').textContent = '100%';
+        window.scrollTo({top:0, behavior:'smooth'});
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch(err){
+      errorMsg.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Site Observation →';
+    }
+  });
+</script>
+
+</body>
+</html>
